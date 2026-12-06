@@ -21,6 +21,18 @@ export interface SmallTool {
 
 export const PROJECTS: Project[] = [
   {
+    title: 'Letruno',
+    problem:
+      'Marking a class’s IELTS Writing Task 2 essays by hand means writing the same kind of comments over and over.',
+    solution:
+      'IELTS Task 2 marking for teachers: share one class link, students join with a name and submit essays, and AI drafts written feedback with comments that quote the essay. The teacher edits it, sets every band herself, and releases it. Free for 10 AI drafts a month.',
+    stack: ['TypeScript', 'React', 'Hono', 'Cloudflare Workers + D1'],
+    live: 'https://letruno.com/',
+    liveLabel: 'View live',
+    image: '/assets/letruno.webp',
+    color: 'blue',
+  },
+  {
     title: 'Process Foundry',
     problem:
       'Process rules scattered across notes and transcripts are difficult to turn into diagrams people can trust.',
