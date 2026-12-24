@@ -10,6 +10,11 @@ export default defineConfig({
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // esbuild keeps animation-timeline as its own declaration; Lightning CSS
+      // folds it into the `animation` shorthand, which Chromium rejects.
+      cssMinify: 'esbuild'
+    },
     preview: {
       allowedHosts: ['.ts.net']
     }

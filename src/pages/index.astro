@@ -1,95 +1,132 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { PROJECTS, SMALL_TOOLS, CONTACT } from '../data/projects';
+import { FEATURED_PROJECTS, MORE_PROJECTS, SMALL_TOOLS, CONTACT } from '../data/projects';
+
+const linkClass = (kind: string | undefined) =>
+  kind === 'primary'
+    ? 'brutal-button bg-brand-orange px-5 py-2 text-xs font-bold uppercase tracking-wide text-black'
+    : kind === 'ghost'
+      ? 'brutal-button bg-black px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black'
+      : 'text-sm font-semibold text-brand-blue underline decoration-brand-blue/60 decoration-2 underline-offset-4 hover:text-white';
+const isExternal = (href: string) => href.startsWith('http');
 ---
 
 <Layout
-  title="Max — I build and ship software products"
-  description="Full-cycle software builder: web products, Telegram bots, browser extensions, and agent workflows. Everything is open source and verifiable on GitHub."
+  title="Max — independent product engineer"
+  description="Max is an independent product engineer in Kazakhstan. He builds his own software products and helps businesses turn everyday problems into working software."
 >
   <div class="relative">
     <!-- HERO -->
     <header class="relative overflow-hidden">
-      <div class="portrait-backdrop" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-5xl px-6 pt-20 pb-16 md:pt-28 md:pb-24">
-        <p class="text-sm font-semibold uppercase tracking-[0.25em] text-brand-orange">
-          maxjustships.dev
-        </p>
-        <nav class="mt-4 flex flex-wrap gap-6 text-sm font-semibold uppercase tracking-widest">
-          <a href="#projects" class="text-white/60 underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-white">Projects</a>
-          <a href="/blog/" class="text-white/60 underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-white">Blog</a>
-        </nav>
-        <h1 class="font-display mt-4 max-w-2xl text-5xl md:text-6xl font-black leading-[1.05] tracking-tight">
-          Max builds and ships software&nbsp;products.
-        </h1>
-        <p class="mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-white/85">
-          Full-cycle product development — web apps, Telegram bots, browser extensions,
-          and agent workflows. From idea to deployed, working software.
-        </p>
-        <p class="mt-4 max-w-xl text-base leading-relaxed text-white/55">
-          Everything below is live and open source — explore the products and the code behind them.
-        </p>
-        <div class="mt-10 flex flex-wrap gap-4">
-          <a
-            href={CONTACT.telegram}
-            target="_blank"
-            rel="noopener"
-            class="brutal-button bg-brand-orange px-6 py-3 text-sm font-bold uppercase tracking-wide text-black"
-          >
-            Let's talk →
-          </a>
-          <a
-            href="#projects"
-            class="brutal-button bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
-          >
-            View projects ↓
-          </a>
-          <a
-            href={CONTACT.github}
-            target="_blank"
-            rel="noopener"
-            class="brutal-button bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
-          >
-            See the code →
-          </a>
+      <div class="mx-auto max-w-5xl px-6">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-[13px] font-semibold uppercase tracking-[0.18em]">
+          <a href="/" class="font-bold tracking-[0.22em] text-brand-orange">maxjustships.dev</a>
+          <nav class="flex flex-wrap gap-6" aria-label="Primary">
+            <a href="#work" class="py-1 text-white/65 hover:text-white hover:underline hover:decoration-brand-orange hover:decoration-2 hover:underline-offset-4">Work</a>
+            <a href="/blog/" class="py-1 text-white/65 hover:text-white hover:underline hover:decoration-brand-orange hover:decoration-2 hover:underline-offset-4">Writing</a>
+            <a href={CONTACT.github} target="_blank" rel="noopener" class="py-1 text-white/65 hover:text-white hover:underline hover:decoration-brand-orange hover:decoration-2 hover:underline-offset-4">GitHub</a>
+          </nav>
+        </div>
+
+        <div class="grid gap-10 pt-6 pb-14 md:pt-10 md:pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange sm:text-sm sm:tracking-[0.22em]">
+              Independent product engineer<span class="hidden sm:inline"> · </span><span class="block sm:inline">Kazakhstan</span>
+            </p>
+            <h1 class="font-display mt-5 text-[2.5rem] font-black leading-[1.04] tracking-tight text-balance sm:text-5xl lg:text-[3.35rem]">
+              I build and ship software products.
+            </h1>
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
+              I’m Max, a product engineer based in Kazakhstan. I build my own products and help businesses turn everyday problems into working software.
+            </p>
+            <figure class="mt-8 lg:hidden">
+              <div class="hero-portrait mx-auto max-w-[11rem] max-[420px]:max-w-[9.5rem] md:max-w-[14rem]">
+                <img src="/assets/photo-lines.png" width="762" height="1000" alt="Line-art portrait of Max" />
+              </div>
+            </figure>
+            <p class="mt-6 flex items-start gap-2.5 text-sm font-medium text-white/70">
+              <span class="mt-1.5 inline-block h-2 w-2 shrink-0 bg-brand-orange" aria-hidden="true"></span>
+              Available for freelance projects and product engineering roles
+            </p>
+            <div class="mt-8 flex flex-wrap gap-5">
+              <a
+                href={CONTACT.telegram}
+                target="_blank"
+                rel="noopener"
+                class="brutal-button bg-brand-orange px-6 py-3 text-sm font-bold uppercase tracking-wide text-black"
+              >
+                Let’s talk →
+              </a>
+              <a
+                href="#work"
+                class="brutal-button bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
+              >
+                Explore work ↓
+              </a>
+            </div>
+            <details class="portrait-note mt-8 max-w-sm text-xs">
+              <summary class="inline-block py-2 font-mono uppercase tracking-[0.18em] text-white/55 underline decoration-white/30 decoration-2 underline-offset-4 hover:text-white hover:decoration-white/60">
+                How this portrait works <span class="pm" aria-hidden="true"></span>
+              </summary>
+              <p class="mt-3 text-[13px] leading-relaxed text-white/60">
+                The drawing is a 762 × 1000 line-art PNG. A 0.7 KB Rust module compiled to WebAssembly keeps a 104 × 74
+                field of glyphs sampled from it: every cell a stroke passes stores a mark — <span class="font-mono">· : + × − / | \</span> —
+                picked from the stroke’s direction. Under the cursor the field is recomputed: marks get heavier, the
+                closest ones turn orange, a few swap to ×. With no pointer, no JavaScript or no wasm this is just the
+                drawing.
+              </p>
+            </details>
+          </div>
+
+          <figure class="hero-art hidden lg:block" data-engraving>
+            <div class="hero-portrait mx-auto max-w-[25rem]">
+              <img src="/assets/photo-lines.png" width="762" height="1000" alt="Line-art portrait of Max" />
+              <canvas class="hero-portrait-glyphs" aria-hidden="true"></canvas>
+              <span class="hero-portrait-ring" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
+              Move your cursor across the drawing
+            </figcaption>
+          </figure>
         </div>
       </div>
     </header>
 
     <main class="mx-auto max-w-5xl px-6">
-      <!-- WHAT I DO -->
-      <section class="border-t-2 border-white/15 py-14">
-        <h2 class="font-display text-2xl md:text-3xl font-black uppercase tracking-tight">
-          What I do
-        </h2>
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <!-- HOW I WORK -->
+      <section id="how" class="relative border-t-2 border-white/15 py-12">
+        <span class="rule-accent" aria-hidden="true"></span>
+        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">How I work</h2>
+        <div class="mt-8 grid gap-8 md:grid-cols-3">
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-widest text-brand-orange">Products</h3>
+            <div class="font-display text-3xl font-black leading-none text-brand-orange">01</div>
+            <h3 class="mt-3 text-sm font-bold uppercase tracking-widest text-white">Find the problem</h3>
             <p class="mt-2 text-sm leading-relaxed text-white/70">
-              Web products and PWAs designed for daily use — fast, accessible, and deployed.
+              I start with how people work today. What’s repetitive, what’s confusing, and what actually needs software?
             </p>
           </div>
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-widest text-brand-blue">Platforms</h3>
+            <div class="font-display text-3xl font-black leading-none text-brand-orange">02</div>
+            <h3 class="mt-3 text-sm font-bold uppercase tracking-widest text-white">Build the first version</h3>
             <p class="mt-2 text-sm leading-relaxed text-white/70">
-              Telegram bots and serverless backends on Cloudflare Workers, D1, and modern tooling.
+              I narrow the scope, design the workflow and build the interface, backend and integrations.
             </p>
           </div>
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-widest text-brand-orange">Workflows</h3>
+            <div class="font-display text-3xl font-black leading-none text-brand-orange">03</div>
+            <h3 class="mt-3 text-sm font-bold uppercase tracking-widest text-white">Ship and improve</h3>
             <p class="mt-2 text-sm leading-relaxed text-white/70">
-              Agent-driven pipelines and browser extensions that remove friction from real work.
+              I deploy the product, check how it works in practice and fix what gets in the way.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- PROJECTS -->
-      <section id="projects" class="border-t-2 border-white/15 py-14 scroll-mt-8">
+      <!-- SELECTED WORK -->
+      <section id="work" class="relative scroll-mt-8 border-t-2 border-white/15 py-14">
+        <span class="rule-accent" aria-hidden="true"></span>
         <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 class="font-display text-2xl md:text-3xl font-black uppercase tracking-tight">
-            Selected projects
-          </h2>
+          <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">Selected work</h2>
           <a
             href={CONTACT.github}
             target="_blank"
@@ -100,91 +137,161 @@ import { PROJECTS, SMALL_TOOLS, CONTACT } from '../data/projects';
           </a>
         </div>
 
-        <div class="mt-10 grid gap-10">
-          {PROJECTS.map((project) => (
-            <article class="brutal-card bg-black">
-              <div class="flex flex-col md:flex-row">
-                <div class="border-b-3 md:border-b-0 md:border-r-3 border-white md:w-2/5">
-                  {project.image ? (
+        <div class="mt-10 grid gap-12 md:gap-14">
+          {FEATURED_PROJECTS.map((project) => (
+            <div class="featured-item">
+              <article class="brutal-card bg-black">
+                {project.image ? (
+                  <div class="border-b-3 border-white">
                     <img
                       src={project.image}
                       alt={`${project.title} screenshot`}
-                      class="h-full w-full object-cover"
+                      class="aspect-[16/9] w-full object-cover object-top"
                       loading="lazy"
                     />
-                  ) : (
-                    <div
-                      class={`flex h-48 md:h-full items-center justify-center ${
-                        project.color === 'orange' ? 'bg-brand-orange' : 'bg-brand-blue'
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <span class="font-display text-6xl md:text-7xl font-black tracking-tight text-black">
-                        {project.monogram}
-                      </span>
+                  </div>
+                ) : project.stat ? (
+                  <div class="border-b-3 border-white p-6 md:px-8 md:py-7">
+                    <div class="grid gap-6 md:grid-cols-[minmax(0,17rem)_1fr] md:items-center md:gap-10">
+                      <div>
+                        <div class="font-display text-6xl font-black leading-none tracking-tight text-brand-orange md:text-7xl">
+                          {project.stat.headline}
+                        </div>
+                        <p class="mt-2 max-w-[15rem] text-[11px] font-semibold uppercase leading-snug tracking-wider text-white/60">
+                          {project.stat.caption}
+                        </p>
+                      </div>
+                      <div>
+                        <div class="space-y-3">
+                          <div>
+                            <div class="flex justify-between font-mono text-[10px] uppercase tracking-wider text-white/45">
+                              <span>Naive MCP catalog injection</span><span>100</span>
+                            </div>
+                            <div class="mt-1 h-2.5 w-full bg-white/15">
+                              <div class="h-full w-full bg-white/35"></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div class="flex justify-between font-mono text-[10px] uppercase tracking-wider text-white/60">
+                              <span>CLI-first discovery</span><span>69</span>
+                            </div>
+                            <div class="mt-1 h-2.5 w-full bg-white/15">
+                              <div class="h-full w-[69%] bg-brand-orange"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <p class="mt-2 font-mono text-[10px] uppercase tracking-wider text-white/35">
+                          Relative tokens · Codex CLI benchmark, 150-tool catalog
+                        </p>
+                      </div>
                     </div>
-                  )}
-                </div>
-                <div class="flex flex-1 flex-col justify-between p-6 md:p-8">
-                  <div>
-                    <h3 class="font-display text-2xl md:text-3xl font-black tracking-tight">
-                      {project.title}
-                    </h3>
-                    <p class="mt-3 text-sm font-semibold uppercase tracking-wider text-white/50">
-                      {project.problem}
-                    </p>
-                    <p class="mt-3 leading-relaxed text-white/80">{project.solution}</p>
-                    <ul class="mt-4 flex flex-wrap gap-2">
-                      {project.stack.map((tech) => (
-                        <li class="border border-white/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white/70">
-                          {tech}
-                        </li>
+                    <dl class="mt-6 grid grid-cols-3 gap-4 border-t-2 border-white/15 pt-4">
+                      {project.stat.items.map((item) => (
+                        <div class="flex flex-col-reverse">
+                          <dt class="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{item.label}</dt>
+                          <dd class="font-display text-lg font-black text-white md:text-xl">{item.value}</dd>
+                        </div>
                       ))}
-                    </ul>
+                    </dl>
                   </div>
-                  <div class="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener"
-                      class={`brutal-button px-5 py-2 text-xs font-bold uppercase tracking-wide text-black ${
-                        project.color === 'orange' ? 'bg-brand-orange' : 'bg-brand-blue'
-                      }`}
-                    >
-                      {project.liveLabel} →
-                    </a>
-                    {project.source && (
-                      <a
-                        href={project.source}
-                        target="_blank"
-                        rel="noopener"
-                        class="brutal-button bg-black px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
-                      >
-                        Source
-                      </a>
-                    )}
+                ) : null}
+
+                <div class="p-6 md:p-8">
+                  <div class="grid gap-7 md:grid-cols-[1fr_15.5rem] md:gap-10">
+                    <div>
+                      <div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em]">
+                        <span class="text-brand-orange">{project.index}</span>
+                        <span class="text-white/45">{project.kicker}</span>
+                      </div>
+                      <h3 class="font-display mt-3 text-3xl font-black tracking-tight md:text-4xl">{project.title}</h3>
+                      <p class="mt-2 text-lg font-semibold leading-snug text-white md:text-xl">{project.hook}</p>
+                      <p class="mt-3 leading-relaxed text-white/75">{project.body}</p>
+                      {project.proof && (
+                        <p class="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-white/55">{project.proof}</p>
+                      )}
+                      <ul class="mt-4 flex flex-wrap gap-2">
+                        {project.stack.map((tech) => (
+                          <li class="border border-white/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white/70">
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="flex flex-col gap-5 md:justify-between md:border-l-2 md:border-white/15 md:pl-6">
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 md:flex-col md:items-start md:gap-3">
+                        {project.links.map((link) => (
+                          <a
+                            href={link.href}
+                            class={linkClass(link.kind)}
+                            {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener' } : {})}
+                          >
+                            {link.label}
+                            {link.kind === 'primary' || link.kind === 'note' ? ' →' : ''}
+                          </a>
+                        ))}
+                      </div>
+                      <div class="border-t border-white/15 pt-4">
+                        <span class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.18em] text-brand-blue">
+                          Under the hood
+                        </span>
+                        <p class="mt-1.5 text-sm leading-relaxed text-white/65">{project.underTheHood}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </article>
+            </div>
+          ))}
+        </div>
+
+        <!-- MORE PROJECTS -->
+        <h3 class="font-display mt-16 text-xl font-black uppercase tracking-tight md:text-2xl">More projects</h3>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {MORE_PROJECTS.map((project) => (
+            <article class="group flex h-full flex-col border-2 border-white/25 p-5 transition-colors hover:border-white">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{project.meta}</p>
+              <h4 class="font-display mt-2 text-xl font-black tracking-tight">
+                <a
+                  href={project.links[0].href}
+                  {...(isExternal(project.links[0].href) ? { target: '_blank', rel: 'noopener' } : {})}
+                  class="hover:text-brand-orange"
+                >
+                  {project.title}{' '}
+                  <span class="inline-block text-white/40 transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
+                </a>
+              </h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-white/70">{project.line}</p>
+              {project.links.length > 1 && (
+                <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs font-bold uppercase tracking-wider">
+                  {project.links.slice(1).map((link) => (
+                    <a
+                      href={link.href}
+                      {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener' } : {})}
+                      class="text-white/60 underline decoration-white/30 underline-offset-4 hover:text-brand-orange"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>
       </section>
 
       <!-- SMALL TOOLS -->
-      <section class="border-t-2 border-white/15 py-14">
-        <h2 class="font-display text-2xl md:text-3xl font-black uppercase tracking-tight">
-          Small tools
-        </h2>
-        <p class="mt-3 text-sm text-white/60">
-          Utilities I built for myself and shipped anyway.
-        </p>
+      <section class="relative border-t-2 border-white/15 py-14">
+        <span class="rule-accent" aria-hidden="true"></span>
+        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">Small tools</h2>
+        <p class="mt-3 text-sm text-white/60">Utilities I built for myself and shipped anyway.</p>
         <ul class="mt-8 grid gap-4 md:grid-cols-2">
           {SMALL_TOOLS.map((tool) => (
             <li class="border-2 border-white/25 p-5 transition-colors hover:border-white">
               <a href={tool.url} target="_blank" rel="noopener" class="group block">
                 <h3 class="font-display text-lg font-bold group-hover:text-brand-orange">
-                  {tool.title} <span class="text-white/40">→</span>
+                  {tool.title}{' '}
+                  <span class="text-white/40" aria-hidden="true">↗</span>
                 </h3>
                 <p class="mt-2 text-sm leading-relaxed text-white/70">{tool.line}</p>
               </a>
@@ -194,27 +301,28 @@ import { PROJECTS, SMALL_TOOLS, CONTACT } from '../data/projects';
       </section>
 
       <!-- ABOUT -->
-      <section class="border-t-2 border-white/15 py-14">
-        <h2 class="font-display text-2xl md:text-3xl font-black uppercase tracking-tight">
-          About
-        </h2>
-        <p class="mt-4 max-w-2xl leading-relaxed text-white/80">
-          I'm Max. I build software products end to end — from the first sketch
-          to deployment and maintenance. I work in the open: most of what I ship
-          is public on GitHub, with CI, docs, and a real URL behind it.
+      <section class="relative border-t-2 border-white/15 py-14">
+        <span class="rule-accent" aria-hidden="true"></span>
+        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">About</h2>
+        <p class="mt-4 max-w-xl leading-relaxed text-white/80">
+          I’m Max, an independent product engineer based in Kazakhstan. I’ve worked at Yandex, 2GIS and Rosseti.
+          Today I build my own software products and take on engineering work for businesses and product teams.
         </p>
-        <p class="mt-3 max-w-2xl leading-relaxed text-white/60">
-          If you're building something and need someone who ships — let's talk.
+        <p class="mt-3 max-w-xl leading-relaxed text-white/60">
+          TypeScript and React on the front, Python, Rust and C# where they fit, Cloudflare Workers and D1 behind it,
+          Playwright and AI-agent pipelines for the glue.
+        </p>
+        <p class="mt-3 max-w-xl leading-relaxed text-white/60">
+          If you’re building something and need someone who owns it from the first sketch to the deployed URL —
+          <a href="#contact" class="underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-white">let’s talk</a>.
         </p>
       </section>
     </main>
 
     <!-- CONTACT / FOOTER -->
-    <footer class="border-t-2 border-white/15">
+    <footer id="contact" class="border-t-2 border-white/15">
       <div class="mx-auto max-w-5xl px-6 py-14">
-        <h2 class="font-display text-2xl md:text-3xl font-black uppercase tracking-tight">
-          Let's talk
-        </h2>
+        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">Let’s talk</h2>
         <div class="mt-8 flex flex-wrap gap-4">
           <a
             href={CONTACT.telegram}
@@ -239,10 +347,16 @@ import { PROJECTS, SMALL_TOOLS, CONTACT } from '../data/projects';
             GitHub →
           </a>
         </div>
-        <p class="mt-12 text-xs uppercase tracking-widest text-white/40">
-          © 2026 Max · maxjustships.dev · <a href="/blog/" class="underline underline-offset-4 hover:text-white">Blog</a> · Build. Ship. Repeat.
+        <p class="mt-12 text-xs uppercase tracking-widest text-white/55">
+          © 2026 Max · maxjustships.dev · <a href="/blog/" class="underline underline-offset-4 hover:text-white">Writing</a> · Build. Ship. Repeat.
         </p>
       </div>
     </footer>
   </div>
 </Layout>
+
+<script>
+  import { initHeroEngraving } from '../scripts/hero-engraving.js';
+
+  initHeroEngraving();
+</script>
