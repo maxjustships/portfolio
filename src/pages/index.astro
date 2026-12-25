@@ -1,362 +1,245 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { FEATURED_PROJECTS, MORE_PROJECTS, SMALL_TOOLS, CONTACT } from '../data/projects';
+import Arrow from '../components/Arrow.astro';
+import Writing from '../components/Writing.astro';
+import Essay from '../components/art/Essay.astro';
+import Blueprint from '../components/art/Blueprint.astro';
+import Recorder from '../components/art/Recorder.astro';
+import Vinyl from '../components/art/Vinyl.astro';
+import Slides from '../components/art/Slides.astro';
+import { SELECTED, INVENTORY } from '../data/projects';
 
-const linkClass = (kind: string | undefined) =>
-  kind === 'primary'
-    ? 'brutal-button bg-brand-orange px-5 py-2 text-xs font-bold uppercase tracking-wide text-black'
-    : kind === 'ghost'
-      ? 'brutal-button bg-black px-5 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black'
-      : 'text-sm font-semibold text-brand-blue underline decoration-brand-blue/60 decoration-2 underline-offset-4 hover:text-white';
-const isExternal = (href: string) => href.startsWith('http');
+const artwork = { essay: Essay, foundry: Blueprint, rec: Recorder, vinyl: Vinyl, slides: Slides };
+const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
 <Layout
-  title="Max — independent product engineer"
-  description="Max is an independent product engineer in Kazakhstan. He builds his own software products and helps businesses turn everyday problems into working software."
+  title="Max Just Ships — Independent product engineer"
+  description="I’m Max, an independent product engineer. I build my own software and take on engineering work for businesses and product teams."
 >
-  <div class="relative">
-    <!-- HERO -->
-    <header class="relative overflow-hidden">
-      <div class="mx-auto max-w-5xl px-6">
-        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-[13px] font-semibold uppercase tracking-[0.18em]">
-          <a href="/" class="font-bold tracking-[0.22em] text-brand-orange">maxjustships.dev</a>
-          <nav class="flex flex-wrap gap-6" aria-label="Primary">
-            <a href="#work" class="py-1 text-white/65 hover:text-white hover:underline hover:decoration-brand-orange hover:decoration-2 hover:underline-offset-4">Work</a>
-            <a href="/blog/" class="py-1 text-white/65 hover:text-white hover:underline hover:decoration-brand-orange hover:decoration-2 hover:underline-offset-4">Writing</a>
-            <a href={CONTACT.github} target="_blank" rel="noopener" class="py-1 text-white/65 hover:text-white hover:underline hover:decoration-brand-orange hover:decoration-2 hover:underline-offset-4">GitHub</a>
-          </nav>
-        </div>
-
-        <div class="grid gap-10 pt-6 pb-14 md:pt-10 md:pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange sm:text-sm sm:tracking-[0.22em]">
-              Independent product engineer<span class="hidden sm:inline"> · </span><span class="block sm:inline">Kazakhstan</span>
-            </p>
-            <h1 class="font-display mt-5 text-[2.5rem] font-black leading-[1.04] tracking-tight text-balance sm:text-5xl lg:text-[3.35rem]">
-              I build and ship software products.
-            </h1>
-            <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
-              I’m Max, a product engineer based in Kazakhstan. I build my own products and help businesses turn everyday problems into working software.
-            </p>
-            <figure class="mt-8 lg:hidden">
-              <div class="hero-portrait mx-auto max-w-[11rem] max-[420px]:max-w-[9.5rem] md:max-w-[14rem]">
-                <img src="/assets/photo-lines.png" width="762" height="1000" alt="Line-art portrait of Max" />
-              </div>
-            </figure>
-            <p class="mt-6 flex items-start gap-2.5 text-sm font-medium text-white/70">
-              <span class="mt-1.5 inline-block h-2 w-2 shrink-0 bg-brand-orange" aria-hidden="true"></span>
-              Available for freelance projects and product engineering roles
-            </p>
-            <div class="mt-8 flex flex-wrap gap-5">
-              <a
-                href={CONTACT.telegram}
-                target="_blank"
-                rel="noopener"
-                class="brutal-button bg-brand-orange px-6 py-3 text-sm font-bold uppercase tracking-wide text-black"
-              >
-                Let’s talk →
-              </a>
-              <a
-                href="#work"
-                class="brutal-button bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
-              >
-                Explore work ↓
-              </a>
-            </div>
-            <details class="portrait-note mt-8 max-w-sm text-xs">
-              <summary class="inline-block py-2 font-mono uppercase tracking-[0.18em] text-white/55 underline decoration-white/30 decoration-2 underline-offset-4 hover:text-white hover:decoration-white/60">
-                How this portrait works <span class="pm" aria-hidden="true"></span>
-              </summary>
-              <p class="mt-3 text-[13px] leading-relaxed text-white/60">
-                The drawing is a 762 × 1000 line-art PNG. A 0.7 KB Rust module compiled to WebAssembly keeps a 104 × 74
-                field of glyphs sampled from it: every cell a stroke passes stores a mark — <span class="font-mono">· : + × − / | \</span> —
-                picked from the stroke’s direction. Under the cursor the field is recomputed: marks get heavier, the
-                closest ones turn orange, a few swap to ×. With no pointer, no JavaScript or no wasm this is just the
-                drawing.
-              </p>
-            </details>
-          </div>
-
-          <figure class="hero-art hidden lg:block" data-engraving>
-            <div class="hero-portrait mx-auto max-w-[25rem]">
-              <img src="/assets/photo-lines.png" width="762" height="1000" alt="Line-art portrait of Max" />
-              <canvas class="hero-portrait-glyphs" aria-hidden="true"></canvas>
-              <span class="hero-portrait-ring" aria-hidden="true"></span>
-            </div>
-            <figcaption class="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
-              Move your cursor across the drawing
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </header>
-
-    <main class="mx-auto max-w-5xl px-6">
-      <!-- HOW I WORK -->
-      <section id="how" class="relative border-t-2 border-white/15 py-12">
-        <span class="rule-accent" aria-hidden="true"></span>
-        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">How I work</h2>
-        <div class="mt-8 grid gap-8 md:grid-cols-3">
-          <div>
-            <div class="font-display text-3xl font-black leading-none text-brand-orange">01</div>
-            <h3 class="mt-3 text-sm font-bold uppercase tracking-widest text-white">Find the problem</h3>
-            <p class="mt-2 text-sm leading-relaxed text-white/70">
-              I start with how people work today. What’s repetitive, what’s confusing, and what actually needs software?
-            </p>
-          </div>
-          <div>
-            <div class="font-display text-3xl font-black leading-none text-brand-orange">02</div>
-            <h3 class="mt-3 text-sm font-bold uppercase tracking-widest text-white">Build the first version</h3>
-            <p class="mt-2 text-sm leading-relaxed text-white/70">
-              I narrow the scope, design the workflow and build the interface, backend and integrations.
-            </p>
-          </div>
-          <div>
-            <div class="font-display text-3xl font-black leading-none text-brand-orange">03</div>
-            <h3 class="mt-3 text-sm font-bold uppercase tracking-widest text-white">Ship and improve</h3>
-            <p class="mt-2 text-sm leading-relaxed text-white/70">
-              I deploy the product, check how it works in practice and fix what gets in the way.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SELECTED WORK -->
-      <section id="work" class="relative scroll-mt-8 border-t-2 border-white/15 py-14">
-        <span class="rule-accent" aria-hidden="true"></span>
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">Selected work</h2>
-          <a
-            href={CONTACT.github}
-            target="_blank"
-            rel="noopener"
-            class="text-sm font-semibold text-white/60 underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-white"
-          >
-            All repositories on GitHub →
-          </a>
-        </div>
-
-        <div class="mt-10 grid gap-12 md:gap-14">
-          {FEATURED_PROJECTS.map((project) => (
-            <div class="featured-item">
-              <article class="brutal-card bg-black">
-                {project.image ? (
-                  <div class="border-b-3 border-white">
-                    <img
-                      src={project.image}
-                      alt={`${project.title} screenshot`}
-                      class="aspect-[16/9] w-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                ) : project.stat ? (
-                  <div class="border-b-3 border-white p-6 md:px-8 md:py-7">
-                    <div class="grid gap-6 md:grid-cols-[minmax(0,17rem)_1fr] md:items-center md:gap-10">
-                      <div>
-                        <div class="font-display text-6xl font-black leading-none tracking-tight text-brand-orange md:text-7xl">
-                          {project.stat.headline}
-                        </div>
-                        <p class="mt-2 max-w-[15rem] text-[11px] font-semibold uppercase leading-snug tracking-wider text-white/60">
-                          {project.stat.caption}
-                        </p>
-                      </div>
-                      <div>
-                        <div class="space-y-3">
-                          <div>
-                            <div class="flex justify-between font-mono text-[10px] uppercase tracking-wider text-white/45">
-                              <span>Naive MCP catalog injection</span><span>100</span>
-                            </div>
-                            <div class="mt-1 h-2.5 w-full bg-white/15">
-                              <div class="h-full w-full bg-white/35"></div>
-                            </div>
-                          </div>
-                          <div>
-                            <div class="flex justify-between font-mono text-[10px] uppercase tracking-wider text-white/60">
-                              <span>CLI-first discovery</span><span>69</span>
-                            </div>
-                            <div class="mt-1 h-2.5 w-full bg-white/15">
-                              <div class="h-full w-[69%] bg-brand-orange"></div>
-                            </div>
-                          </div>
-                        </div>
-                        <p class="mt-2 font-mono text-[10px] uppercase tracking-wider text-white/35">
-                          Relative tokens · Codex CLI benchmark, 150-tool catalog
-                        </p>
-                      </div>
-                    </div>
-                    <dl class="mt-6 grid grid-cols-3 gap-4 border-t-2 border-white/15 pt-4">
-                      {project.stat.items.map((item) => (
-                        <div class="flex flex-col-reverse">
-                          <dt class="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{item.label}</dt>
-                          <dd class="font-display text-lg font-black text-white md:text-xl">{item.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ) : null}
-
-                <div class="p-6 md:p-8">
-                  <div class="grid gap-7 md:grid-cols-[1fr_15.5rem] md:gap-10">
-                    <div>
-                      <div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em]">
-                        <span class="text-brand-orange">{project.index}</span>
-                        <span class="text-white/45">{project.kicker}</span>
-                      </div>
-                      <h3 class="font-display mt-3 text-3xl font-black tracking-tight md:text-4xl">{project.title}</h3>
-                      <p class="mt-2 text-lg font-semibold leading-snug text-white md:text-xl">{project.hook}</p>
-                      <p class="mt-3 leading-relaxed text-white/75">{project.body}</p>
-                      {project.proof && (
-                        <p class="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-white/55">{project.proof}</p>
-                      )}
-                      <ul class="mt-4 flex flex-wrap gap-2">
-                        {project.stack.map((tech) => (
-                          <li class="border border-white/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white/70">
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div class="flex flex-col gap-5 md:justify-between md:border-l-2 md:border-white/15 md:pl-6">
-                      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 md:flex-col md:items-start md:gap-3">
-                        {project.links.map((link) => (
-                          <a
-                            href={link.href}
-                            class={linkClass(link.kind)}
-                            {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener' } : {})}
-                          >
-                            {link.label}
-                            {link.kind === 'primary' || link.kind === 'note' ? ' →' : ''}
-                          </a>
-                        ))}
-                      </div>
-                      <div class="border-t border-white/15 pt-4">
-                        <span class="font-mono text-[0.68rem] font-bold uppercase tracking-[0.18em] text-brand-blue">
-                          Under the hood
-                        </span>
-                        <p class="mt-1.5 text-sm leading-relaxed text-white/65">{project.underTheHood}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-          ))}
-        </div>
-
-        <!-- MORE PROJECTS -->
-        <h3 class="font-display mt-16 text-xl font-black uppercase tracking-tight md:text-2xl">More projects</h3>
-        <div class="mt-6 grid gap-5 md:grid-cols-2">
-          {MORE_PROJECTS.map((project) => (
-            <article class="group flex h-full flex-col border-2 border-white/25 p-5 transition-colors hover:border-white">
-              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{project.meta}</p>
-              <h4 class="font-display mt-2 text-xl font-black tracking-tight">
-                <a
-                  href={project.links[0].href}
-                  {...(isExternal(project.links[0].href) ? { target: '_blank', rel: 'noopener' } : {})}
-                  class="hover:text-brand-orange"
-                >
-                  {project.title}{' '}
-                  <span class="inline-block text-white/40 transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
-                </a>
-              </h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-white/70">{project.line}</p>
-              {project.links.length > 1 && (
-                <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs font-bold uppercase tracking-wider">
-                  {project.links.slice(1).map((link) => (
-                    <a
-                      href={link.href}
-                      {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener' } : {})}
-                      class="text-white/60 underline decoration-white/30 underline-offset-4 hover:text-brand-orange"
-                    >
-                      {link.label} ↗
-                    </a>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <!-- SMALL TOOLS -->
-      <section class="relative border-t-2 border-white/15 py-14">
-        <span class="rule-accent" aria-hidden="true"></span>
-        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">Small tools</h2>
-        <p class="mt-3 text-sm text-white/60">Utilities I built for myself and shipped anyway.</p>
-        <ul class="mt-8 grid gap-4 md:grid-cols-2">
-          {SMALL_TOOLS.map((tool) => (
-            <li class="border-2 border-white/25 p-5 transition-colors hover:border-white">
-              <a href={tool.url} target="_blank" rel="noopener" class="group block">
-                <h3 class="font-display text-lg font-bold group-hover:text-brand-orange">
-                  {tool.title}{' '}
-                  <span class="text-white/40" aria-hidden="true">↗</span>
-                </h3>
-                <p class="mt-2 text-sm leading-relaxed text-white/70">{tool.line}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="relative border-t-2 border-white/15 py-14">
-        <span class="rule-accent" aria-hidden="true"></span>
-        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">About</h2>
-        <p class="mt-4 max-w-xl leading-relaxed text-white/80">
-          I’m Max, an independent product engineer based in Kazakhstan. I’ve worked at Yandex, 2GIS and Rosseti.
-          Today I build my own software products and take on engineering work for businesses and product teams.
-        </p>
-        <p class="mt-3 max-w-xl leading-relaxed text-white/60">
-          TypeScript and React on the front, Python, Rust and C# where they fit, Cloudflare Workers and D1 behind it,
-          Playwright and AI-agent pipelines for the glue.
-        </p>
-        <p class="mt-3 max-w-xl leading-relaxed text-white/60">
-          If you’re building something and need someone who owns it from the first sketch to the deployed URL —
-          <a href="#contact" class="underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-white">let’s talk</a>.
-        </p>
-      </section>
-    </main>
-
-    <!-- CONTACT / FOOTER -->
-    <footer id="contact" class="border-t-2 border-white/15">
-      <div class="mx-auto max-w-5xl px-6 py-14">
-        <h2 class="font-display text-2xl font-black uppercase tracking-tight md:text-3xl">Let’s talk</h2>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a
-            href={CONTACT.telegram}
-            target="_blank"
-            rel="noopener"
-            class="brutal-button bg-brand-orange px-6 py-3 text-sm font-bold uppercase tracking-wide text-black"
-          >
-            Telegram {CONTACT.telegramLabel} →
-          </a>
-          <a
-            href={`mailto:${CONTACT.email}`}
-            class="brutal-button bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
-          >
-            {CONTACT.email}
-          </a>
-          <a
-            href={CONTACT.github}
-            target="_blank"
-            rel="noopener"
-            class="brutal-button bg-black px-6 py-3 text-sm font-bold uppercase tracking-wide text-white hover:bg-white hover:text-black"
-          >
-            GitHub →
-          </a>
-        </div>
-        <p class="mt-12 text-xs uppercase tracking-widest text-white/55">
-          © 2026 Max · maxjustships.dev · <a href="/blog/" class="underline underline-offset-4 hover:text-white">Writing</a> · Build. Ship. Repeat.
-        </p>
-      </div>
-    </footer>
-  </div>
+  <h1 aria-label="Max Just Ships">
+    <svg aria-hidden="true" viewBox="0 0 1395 215">
+      <text x="0" y="210" textLength="1384" lengthAdjust="spacingAndGlyphs">
+        MAX JUST SHIPS
+      </text>
+    </svg>
+  </h1>
+  <section class="shelf" aria-label="Selected works">
+    {SELECTED.map(({ title, art, href, line }, i) => {
+      const Art = artwork[art];
+      return (
+        <a href={href} class:list={['product', art]}>
+          <span class="art" aria-hidden="true">
+            <Art />
+          </span>
+          <span class="caption">
+            <small aria-hidden="true">{number(i)}</small>
+            <b>{title}</b> <Arrow />
+          </span>
+          <span class="description">{line}</span>
+        </a>
+      );
+    })}
+  </section>
+  <section class="inset block-section" id="inventory">
+    <div class="bar">
+      <h2 class="section-title">Inventory</h2>
+      <p>More tools &amp; utilities</p>
+    </div>
+    {INVENTORY.map(({ title, line, href, meta }, i) => (
+      <a class="row" href={href}>
+        <small aria-hidden="true">{number(SELECTED.length + i)}</small>
+        <b>{title}</b>
+        <span>{line}</span>
+        <em>{meta}</em>
+        <Arrow />
+      </a>
+    ))}
+  </section>
+  <Writing />
 </Layout>
-
-<script>
-  import { initHeroEngraving } from '../scripts/hero-engraving.js';
-
-  initHeroEngraving();
-</script>
+<style>
+  h1 {
+    margin-inline: 1.6%;
+  }
+  h1 svg {
+    width: 100%;
+    font: 240px var(--display);
+    letter-spacing: -6px;
+    word-spacing: 8px;
+    fill: currentColor;
+  }
+  /* Two staggered runs of objects. Rows grow with the captions, not the viewport. */
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(100, 1fr);
+    align-items: start;
+    row-gap: 4.3cqw;
+    margin: 4.7cqw 0 6cqw;
+  }
+  .product {
+    min-width: 0;
+    text-align: center;
+  }
+  .essay {
+    grid-column: 7 / span 23;
+    --tilt: -6deg;
+  }
+  .foundry {
+    grid-column: 36 / span 31;
+    --tilt: 4deg;
+    margin-top: 1cqw;
+  }
+  .rec {
+    grid-column: 73 / span 24;
+    margin-top: 3.1cqw;
+    --tilt: -2deg;
+    --gap: 1.9cqw;
+  }
+  .vinyl {
+    grid-column: 23 / span 31;
+    --tilt: 5deg;
+  }
+  .slides {
+    grid-column: 70 / span 24;
+    --tilt: 6deg;
+    margin-top: -8cqw;
+  }
+  .art {
+    position: relative;
+    display: block;
+    transform: rotate(var(--tilt));
+    letter-spacing: -0.02em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .art {
+      transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    .product:is(:hover, :focus-visible) .art {
+      transform: translateY(-0.5cqw) rotate(0deg);
+    }
+  }
+  .caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    font-size: clamp(18px, 1.5cqw, 27px);
+    letter-spacing: -0.045em;
+    margin: var(--gap, 2.65cqw) 0 0.24em;
+  }
+  .caption small {
+    font-size: 0.64em;
+    align-self: start;
+    padding-top: 0.14em;
+    letter-spacing: -0.035em;
+  }
+  .description {
+    display: block;
+    max-width: 36ch;
+    margin: auto;
+    font-size: clamp(15px, 1.16cqw, 21px);
+    line-height: 1.28;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.9cqw 0 2.3cqw;
+    font-size: clamp(14px, 1.32cqw, 23px);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 5% 30% 1fr 11% 3%;
+    align-items: center;
+    min-height: 5.3cqw;
+    border-top: 1px solid var(--rule);
+    padding: 1cqw 0;
+    font-size: clamp(15px, 1.22cqw, 22px);
+  }
+  .row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .row b {
+    font-size: 2.05cqw;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+    padding-right: 0.5em;
+  }
+  .row small,
+  .row em {
+    font: 400 clamp(13px, 1.1cqw, 20px) var(--sans);
+  }
+  .row small {
+    color: var(--muted);
+  }
+  .row em {
+    text-align: right;
+  }
+  @media (max-width: 980px) {
+    .row {
+      grid-template-columns: 5% 28% 1fr 13% 4%;
+      min-height: 70px;
+    }
+    .row b {
+      font-size: 2.55cqw;
+    }
+  }
+  @media (max-width: 760px) {
+    h1 {
+      margin-inline: 3.35%;
+    }
+    .shelf {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: min(13cqw, 72px);
+      margin: 10cqw 0 16cqw;
+    }
+    .product {
+      margin-top: 0;
+      width: min(84cqw, 400px);
+    }
+    .essay .art {
+      margin: auto;
+      width: 76%;
+    }
+    .rec .art {
+      margin: auto;
+      width: 91%;
+    }
+    .slides .art {
+      margin: 5cqw auto 0;
+      width: 81%;
+    }
+    .caption {
+      margin-top: min(6.5cqw, 32px);
+      font-size: 20px;
+    }
+    .description {
+      font-size: 16px;
+    }
+    .bar {
+      padding: 5cqw 0;
+    }
+    .row {
+      grid-template-columns: 8% 1fr auto 7%;
+      row-gap: 6px;
+      padding: 4cqw 0;
+    }
+    .row b {
+      font-size: clamp(18px, 5.3cqw, 26px);
+    }
+    .row span {
+      grid-area: 2/2/3/5;
+    }
+    .row em {
+      grid-area: 1/3;
+    }
+    .row :global(.arrow) {
+      grid-area: 1/4;
+    }
+  }
+</style>

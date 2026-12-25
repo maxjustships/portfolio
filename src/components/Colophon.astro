@@ -1,0 +1,115 @@
+---
+import { CONTACT } from '../data/projects';
+import Arrow from './Arrow.astro';
+import Ship from './Ship.astro';
+---
+
+<footer id="contact">
+  <div class="page">
+    <div class="inset">
+      <div class="maker">
+        <p>I’m Max, an independent product engineer.</p>
+        <h2>
+          What are you trying
+          <br />
+          to make work?
+        </h2>
+        <div class="links">
+          <a href={`mailto:${CONTACT.email}`}>
+            {CONTACT.email} <Arrow />
+          </a>
+          <a href={CONTACT.telegram}>
+            Telegram <Arrow />
+          </a>
+          <a href={CONTACT.github}>
+            GitHub <Arrow />
+          </a>
+        </div>
+      </div>
+      <div class="credit">
+        <span class="brand">
+          <Ship /> Max Just Ships
+        </span>
+        <span>© {new Date().getFullYear()} Max</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<style>
+  footer {
+    background: #10100e;
+    color: #f2f0e9;
+    border-top: 1px solid var(--rule);
+  }
+  .maker {
+    position: relative;
+    isolation: isolate;
+    padding-block: 4.5cqw;
+  }
+  .maker::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #e6e2d5;
+    mask: url('/assets/photo.png') no-repeat 94% 8% / auto 125%;
+  }
+  p,
+  .links {
+    font-size: clamp(17px, 1.68cqw, 30px);
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    font: 400 7.8cqw/1.04 var(--display);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin: 2cqw 0 3.2cqw;
+  }
+  .links,
+  .links a,
+  .credit {
+    display: flex;
+    align-items: center;
+  }
+  .links {
+    gap: 3cqw;
+  }
+  .links a {
+    gap: 0.45em;
+  }
+  .credit {
+    border-top: 1px solid #666660;
+    justify-content: space-between;
+    padding: max(18px, 1.45cqw) 0;
+    font-size: clamp(13px, 1.13cqw, 20px);
+  }
+  @media (max-width: 760px) {
+    .maker {
+      padding: 8cqw 0;
+    }
+    .maker::before {
+      mask-size: min(40%, 176px) auto;
+      mask-position: right bottom;
+    }
+    .links {
+      flex-direction: column;
+      align-items: start;
+      gap: 0;
+      font-size: clamp(15px, 4.2cqw, 22px);
+    }
+    .links a {
+      min-height: 42px;
+    }
+    h2 {
+      font-size: 10cqw;
+      margin: 5cqw 0 6cqw;
+    }
+    p {
+      max-width: 24ch;
+    }
+    .credit > span:nth-child(2) {
+      display: none;
+    }
+  }
+</style>

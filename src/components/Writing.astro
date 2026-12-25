@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Arrow from './Arrow.astro';
+interface Props {
+  archive?: boolean;
+}
+const { archive = false } = Astro.props;
+const Heading = archive ? 'h1' : 'h2';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const date = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<section id="writing" class="inset block-section">
+  <div class="bar">
+    <Heading class="section-title">Writing</Heading>
+    <a href="/rss.xml">
+      RSS feed <Arrow />
+    </a>
+  </div>
+  <div>
+    {posts.map(({ id, data }) => (
+      <a class="post" href={`/blog/${id}/`}>
+        <time datetime={data.pubDate.toISOString()}>{date.format(data.pubDate)}</time>
+        <b>{data.title}</b>
+        <Arrow />
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    padding-top: 2.15cqw;
+  }
+  .bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-top: 1.7cqw;
+    font-size: clamp(15px, 1.23cqw, 22px);
+  }
+  .post {
+    display: grid;
+    grid-template-columns: max(19%, 100px) 1fr 7%;
+    padding: 1.75cqw 0 2.35cqw;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    font-size: 2cqw;
+  }
+  .post:first-child {
+    padding-top: 0;
+  }
+  time {
+    font-size: clamp(14px, 1.12cqw, 20px);
+    color: var(--muted);
+  }
+  b {
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    font-size: clamp(24px, 2.85cqw, 52px);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  @media (max-width: 760px) {
+    section {
+      display: block;
+      padding-top: 5cqw;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 6cqw;
+    }
+    .post {
+      padding: 5cqw 0;
+      grid-template-columns: 1fr 8%;
+      row-gap: 2cqw;
+      font-size: 5cqw;
+    }
+    b {
+      font-size: clamp(22px, 6.4cqw, 34px);
+      grid-area: 2/1;
+    }
+    .post :global(.arrow) {
+      grid-area: 2/2;
+    }
+  }
+</style>

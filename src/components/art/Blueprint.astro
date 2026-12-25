@@ -1,0 +1,174 @@
+<span class="folds">
+  <span class="plan">
+    <svg viewBox="0 0 510 365">
+      <defs>
+        <pattern id="grid" patternUnits="userSpaceOnUse" width="15" height="15">
+          <path d="M0 15V0H15" fill="none" stroke="#dfedff" opacity=".26" />
+        </pattern>
+        <marker id="pointer" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+          <path d="M0 0 7 3 0 6Z" fill="#fff" />
+        </marker>
+      </defs>
+      <path fill="url(#grid)" d="M0 0H510V365H0Z" />
+      <path
+        d="M16 21H494V344H16ZM16 73H494M16 302H494M335 21V73M328 302V344M407 302V344"
+        stroke="currentColor"
+        fill="none"
+      />
+      <text x="29" y="57" style="font-weight:bold;font-size:32px;letter-spacing:-1.5px">
+        Process Foundry
+      </text>
+      <text x="348" y="43">
+        Return review
+      </text>
+      <text x="348" y="58">
+        and resolution
+      </text>
+      <g class="diag">
+        <circle cx="58" cy="115" r="12" />
+        <text x="58" y="149">
+          Return
+        </text>
+        <text x="58" y="163">
+          submitted
+        </text>
+        <path class="route" d="M70 115H102" />
+        <rect x="103" y="95" width="101" height="40" rx="6" />
+        <text x="153" y="112">
+          Review request
+        </text>
+        <text x="153" y="126">
+          details
+        </text>
+        <path class="route" d="M204 115H249" />
+        <path d="M250 115l17-17 17 17-17 17ZM261 109l12 12m0-12-12 12" />
+        <text x="267" y="151">
+          Policy requirements
+        </text>
+        <text x="267" y="165">
+          met?
+        </text>
+        <path class="route" d="M267 132V137H201V177H58V194" />
+        <text x="166" y="171">
+          No
+        </text>
+        <path class="route" d="M284 115H357" />
+        <text x="320" y="110">
+          Yes
+        </text>
+        <rect x="358" y="95" width="115" height="40" rx="6" />
+        <text x="415" y="112">
+          Inspect returned
+        </text>
+        <text x="415" y="126">
+          item
+        </text>
+        <path class="route" d="M415 135V191" />
+        <path d="M398 209l17-17 17 17-17 17ZM409 203l12 12m0-12-12 12" />
+        <text x="415" y="250">
+          Choose
+        </text>
+        <text x="415" y="264">
+          resolution
+        </text>
+        <path class="route" d="M398 209H321" />
+        <path class="route" d="M372 209V266H321" />
+        <rect x="205" y="189" width="115" height="40" rx="6" />
+        <text x="262" y="206">
+          Reserve and ship
+        </text>
+        <text x="262" y="220">
+          replacement
+        </text>
+        <rect x="205" y="246" width="115" height="40" rx="6" />
+        <text x="262" y="263">
+          Approve and
+        </text>
+        <text x="262" y="277">
+          issue refund
+        </text>
+        <path class="route" d="M205 209H156" />
+        <path class="route" d="M205 266H183V209H156" />
+        <path d="M121 209l17-17 17 17-17 17ZM132 203l12 12m0-12-12 12" />
+        <text x="138" y="247">
+          Resolution
+        </text>
+        <text x="138" y="261">
+          completed
+        </text>
+        <path class="route" d="M121 209H72" />
+        <circle cx="58" cy="209" r="12" style="stroke-width:3.6" />
+        <text x="58" y="247">
+          Customer
+        </text>
+        <text x="58" y="261">
+          notified
+        </text>
+      </g>
+      <text x="29" y="327" font-weight="bold">
+        Reviewed resolution path
+      </text>
+      <text x="341" y="327">
+        BPMN 2.0
+      </text>
+      <text x="420" y="327">
+        18.08.26
+      </text>
+    </svg>
+  </span>
+</span>
+<style>
+  .folds {
+    display: block;
+    filter: drop-shadow(0 2px 1px #0a174b42) drop-shadow(1px 11px 9px #26242530);
+  }
+  .plan {
+    display: block;
+    position: relative;
+    clip-path: polygon(0 1%, 33.3% 0, 66.6% 2%, 100% 0, 100% 98%, 66.6% 100%, 33.3% 98%, 0 100%);
+    background: #1c4eca;
+    color: #fcfcfa;
+  }
+  .plan:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        #08163614,
+        transparent 24%,
+        #fff2 33.1%,
+        #0002 33.5%,
+        transparent 40%,
+        #04113817 62%,
+        #020a373d 66.4%,
+        #fff2 66.9%,
+        transparent 79%
+      ),
+      linear-gradient(0deg, transparent 43%, #0001 49.6%, #fff1 50%, transparent 53%);
+  }
+  .plan svg {
+    fill: currentColor;
+    font: 12px var(--sans);
+    letter-spacing: -0.15px;
+  }
+  .diag {
+    font-weight: 500;
+    text-anchor: middle;
+  }
+  .diag rect {
+    fill: #1d53d3;
+    stroke: currentColor;
+    stroke-width: 1.3;
+  }
+  .diag path,
+  .diag circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .diag .route {
+    marker-end: url(#pointer);
+  }
+</style>

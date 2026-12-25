@@ -1,0 +1,97 @@
+<span class="record"></span>
+<svg class="sleeve" viewBox="0 0 320 320">
+  <text x="15" y="44" font-size="44" font-weight="bold" letter-spacing="-2.6">
+    Teleplaylist
+  </text>
+  <circle cx="283" cy="29" r="18" fill="#15140f" />
+  <path fill="#ff5319" d="M269 29 295 19 290 40 279 32 289 24 276 31z" />
+  <path d="M17 56h286M17 283h286" stroke="#161510" stroke-width="1.2" />
+  <g fill="none" stroke="#15140f" stroke-width="1.75">
+    {Array.from({ length: 51 }, (_, i) => {
+      const x = 78 + (164 * i) / 50;
+      const angle = Math.sin((i / 50 - 0.5) * Math.PI) * 42;
+      return <ellipse cx={x} cy="170" rx="44" ry="105" transform={`rotate(${angle.toFixed(2)} ${x} 170)`} />;
+    })}
+  </g>
+  <g font-size="12" font-weight="bold">
+    <text x="17" y="303">
+      Telegram audio
+    </text>
+    <text x="303" y="303" text-anchor="end">
+      Side A • Stereo
+    </text>
+  </g>
+</svg>
+<style>
+  .record {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 1.5%;
+    height: 97%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(
+        circle closest-side,
+        #18171566 0 0.38%,
+        #8b898634 0.65%,
+        #0006 0.88%,
+        transparent 1.4%
+      ),
+      conic-gradient(
+        from 36deg,
+        #121211,
+        #393838 22deg,
+        #080807 44deg,
+        #191916 83deg,
+        #454443 111deg,
+        #121212 133deg,
+        #0c0c0b 195deg,
+        #42413e 214deg,
+        #151514 245deg,
+        #3c3b36 300deg,
+        #121212 334deg
+      );
+    box-shadow:
+      inset 0 0 0 2px #111,
+      inset 0 0 0 3px #666,
+      0 2px 2px #0004,
+      0 12px 17px #32291b38;
+  }
+  .record:before,
+  .record:after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    inset: 33%;
+    background: #f6551c;
+    box-shadow:
+      0 0 0 1px #000,
+      0 0 0 0.45cqi #111,
+      0 0 0 0.5cqi #494943,
+      0 0 0 1.3cqi #111;
+  }
+  .record:after {
+    inset: 48.7%;
+    background: #26231d;
+    box-shadow:
+      0 0 0 1px #d86838,
+      0 0 0 1.9cqi #f65a21,
+      0 0 0 1.98cqi #9a320e;
+  }
+  .sleeve {
+    position: relative;
+    width: 70%;
+    background: #ff5319;
+    box-shadow:
+      inset 3px 0 2px #ff9362,
+      inset 5px 0 2px #c1381644,
+      inset -1px 0 #993209,
+      1px 2px 3px #3322115c,
+      3px 11px 19px #5b371538;
+  }
+  .sleeve text {
+    fill: #15140f;
+  }
+</style>

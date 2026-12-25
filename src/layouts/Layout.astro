@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css';
+import Ship from '../components/Ship.astro';
+import Colophon from '../components/Colophon.astro';
+
+const home = Astro.url.pathname === '/';
 
 interface Props {
   title: string;
@@ -18,7 +22,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -31,21 +35,82 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Max — independent product engineer, Kazakhstan" />
+    <meta property="og:image:alt" content="Max Just Ships — independent software catalogue" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="alternate" type="application/rss+xml" title="Max Just Ships" href="/rss.xml" />
+    <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let choice;
+        try {
+          choice = localStorage.getItem('theme');
+        } catch {}
+        function apply() {
+          const theme = choice === 'light' || choice === 'dark' ? choice : system.matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.getElementById('theme')?.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+        apply();
+        system.addEventListener('change', apply);
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.getElementById('theme');
+          apply();
+          button.hidden = false;
+          button.addEventListener('click', () => {
+            choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            apply();
+            try {
+              localStorage.setItem('theme', choice);
+            } catch {}
+          });
+        });
+      })();
+    </script>
   </head>
-  <body class="min-h-screen">
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <slot />
+  <body id="top">
+    <div class="page">
+      <header class="inset">
+        <nav aria-label="Main">
+          <a href="/" class="brand" aria-label="Max Just Ships home">
+            <Ship />
+            {home ? (
+              <span class="catalogue">
+                <span>Independent software </span>catalogue
+              </span>
+            ) : (
+              <span>Max Just Ships</span>
+            )}
+          </a>
+          <a href={home ? '#inventory' : '/#inventory'}>Inventory</a>
+          <a href={home ? '#writing' : '/blog/'}>Writing</a>
+          <a href="#contact">Contact</a>
+          <button hidden id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z" />
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+              </g>
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+    </div>
+    <Colophon />
   </body>
 </html>
