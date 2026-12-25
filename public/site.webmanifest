@@ -1,0 +1,8 @@
+{
+  "name": "Max Just Ships",
+  "short_name": "Max Just Ships",
+  "start_url": "/",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
